@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Sensitive config (DO NOT push API keys)
+backend/config.py
+
+# Conversation data (local only)
+backend/conversation.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Logs
+*.log

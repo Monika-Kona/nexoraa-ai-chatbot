@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora AI Chatbot</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Theme Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div class="brand-name">
+                        <span>Nexora</span>
+                        <span class="subtext">AI Chatbot</span>
+                    </div>
+                </div>
+                <button class="new-chat-btn" id="new-chat-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <!-- Chat Sessions List -->
+            <div class="sessions-container">
+                <div class="sessions-label">Recent Conversations</div>
+                <div class="sessions-list" id="sessions-list">
+                    <!-- Dynamic sessions will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Sidebar Footer Status -->
+            <div class="sidebar-footer">
+                <div class="connection-status" id="connection-status">
+                    <span class="status-indicator warning"></span>
+                    <span class="status-text">Connecting to backend...</span>
+                </div>
+                <div class="info-link">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Powered by OpenAI GPT</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Workspace -->
+        <main class="chat-workspace">
+            <!-- Workspace Header -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobile-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="active-chat-info">
+                        <h2 class="active-chat-title" id="active-chat-title">New Conversation</h2>
+                        <p class="active-chat-status" id="active-chat-status">Ready to assist</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" id="delete-session-btn" title="Delete current conversation" disabled>
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Content Container -->
+            <div class="chat-container">
+                <!-- Welcome View (Visible only when conversation is empty) -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <h1>Welcome to Nexora AI</h1>
+                    <p class="subtitle">Experience state-of-the-art natural language responses powered by ChatGPT.</p>
+
+                    <div class="suggestion-grid">
+                        <div class="suggestion-card" onclick="fillInput('Explain quantum computing in simple terms.')">
+                            <i class="fa-solid fa-circle-info card-icon"></i>
+                            <h3>Quick Concept</h3>
+                            <p>"Explain quantum computing in simple terms..."</p>
+                        </div>
+                        <div class="suggestion-card"
+                            onclick="fillInput('Write a clean Python Flask REST API snippet.')">
+                            <i class="fa-solid fa-code card-icon"></i>
+                            <h3>Python Coding</h3>
+                            <p>"Write a clean Python Flask REST API snippet..."</p>
+                        </div>
+                        <div class="suggestion-card"
+                            onclick="fillInput('How can I optimize HTML and CSS loading performance?')">
+                            <i class="fa-solid fa-gauge-high card-icon"></i>
+                            <h3>Web Optimization</h3>
+                            <p>"How can I optimize HTML and CSS performance..."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages List (Scrolling area) -->
+                <div class="messages-list" id="messages-list" style="display: none;">
+                    <!-- Chat logs will insert here dynamically -->
+                </div>
+            </div>
+
+            <!-- Input Bar Composer -->
+            <footer class="workspace-footer">
+                <div class="input-container">
+                    <textarea id="chat-input" placeholder="Type a message or paste instructions..." rows="1"
+                        maxlength="4000"></textarea>
+                    <button class="send-btn" id="send-btn" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="disclaimer">
+                    Nexora AI can make mistakes. Consider checking important information.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
