@@ -4,6 +4,7 @@ __pycache__/
 *.pyo
 *.pyd
 *.env
+.env
 
 # Virtual Environment
 venv/
@@ -11,10 +12,10 @@ env/
 .venv/
 
 # Sensitive config (DO NOT push API keys)
-backend/config.py
+frontend/backend/config.py
 
 # Conversation data (local only)
-backend/conversation.json
+frontend/backend/conversation.json
 
 # OS files
 .DS_Store
@@ -30,3 +31,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Agents
+.agents/
